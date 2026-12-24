@@ -1,0 +1,11 @@
+import type { Product } from "@/types/product";
+
+// DEMO CONTENT ONLY. Replace descriptions, prices, options and imagery with Evergreen's verified catalogue before launch.
+export const PRODUCTS: Product[] = [
+ { id:"hotel-white-sheet-set", name:"Classic White Bedsheet Set", category:"bedsheets", description:"A clean, timeless white bedding set suited to homes, guest rooms and hospitality spaces.", price:35000, image:"/images/bedsheets/white-sheet-set.jpg", sizes:["Double","Queen","King"], colours:["White"], material:"Material to be confirmed", featured:true },
+ { id:"signature-white-duvet", name:"Signature White Duvet", category:"duvets", description:"A bright white duvet designed for a crisp, inviting bed finish.", price:52000, image:"/images/duvets/white-duvet.jpg", sizes:["Queen","King"], colours:["White"], material:"Filling and fabric to be confirmed", featured:true },
+ { id:"hotel-pillow-pair", name:"Hotel Pillow Pair", category:"pillows", description:"A pair of classic white pillows for a neat, comfortable sleep setup.", price:18000, image:"/images/pillows/white-pillow-pair.jpg", sizes:["Standard"], colours:["White"], material:"Fill and cover to be confirmed", featured:true },
+ { id:"everyday-white-sheet", name:"Everyday White Sheet Set", category:"bedsheets", description:"Understated white bedding for a fresh, simple bedroom.", price:29000, image:"/images/bedsheets/everyday-white.jpg", sizes:["Single","Double","Queen","King"], colours:["White"], material:"Material to be confirmed" },
+ { id:"plush-white-duvet", name:"Plush White Duvet", category:"duvets", description:"A soft white duvet option for an inviting layered bed.", price:60000, image:"/images/duvets/plush-white.jpg", sizes:["Queen","King"], colours:["White"], material:"Filling and fabric to be confirmed" },
+ { id:"support-white-pillow", name:"Classic White Pillow", category:"pillows", description:"A versatile white pillow for everyday use and guest accommodation.", price:12000, image:"/images/pillows/classic-white.jpg", sizes:["Standard"], colours:["White"], material:"Fill and cover to be confirmed" }
+];
