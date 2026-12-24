@@ -74,3 +74,11 @@
 .story-scroll-track{height:800vh;position:relative}
 .story-chapters{position:absolute;inset:0}
 @media(max-width:680px){.story-scroll-track{height:800svh}}
+
+
+/* Keep the existing site navigation discreet over the immersive landing scene. */
+body:has(.immersive-story) .site-header{position:absolute;inset:0 0 auto;background:rgba(247,246,242,.28);border-bottom:0;backdrop-filter:blur(8px)}
+body:has(.immersive-story) .site-footer{display:none}
+.story-brand{display:none}
+.story-progress{top:96px}
+@media(max-width:680px){.story-progress{top:82px}body:has(.immersive-story) .site-header{background:rgba(247,246,242,.38)}}
