@@ -145,3 +145,21 @@ body:has(.immersive-story) .site-footer{display:none}
   .story-scroll-cue{display:none}
   .story-progress{display:none}
 }
+
+
+/* Realistic scene refinement: protect the cinematic scene from accidental page overflow. */
+.story-viewport{background:#171817;isolation:isolate}
+.story-viewport canvas{outline:0}
+.story-chapter{will-change:transform}
+.story-copy{max-width:390px}
+.story-copy h1{text-shadow:0 3px 28px rgba(0,0,0,.38)}
+.story-kicker{display:inline-block;text-shadow:0 2px 14px rgba(0,0,0,.6)}
+.story-progress{pointer-events:none}
+@media(max-width:680px){
+  .story-chapter{min-height:100svh}
+  .story-copy{max-width:100%;text-shadow:0 2px 22px rgba(0,0,0,.8)}
+  .story-copy h1{max-width:10ch}
+}
+@media(prefers-reduced-motion:reduce){
+  .story-chapter{will-change:auto}
+}
