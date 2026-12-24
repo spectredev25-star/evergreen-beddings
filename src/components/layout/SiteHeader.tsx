@@ -1,0 +1,6 @@
+"use client";
+import Link from "next/link";
+import { useState } from "react";
+import { Menu, X, MessageCircle } from "lucide-react";
+import { whatsappUrl } from "@/lib/site";
+export function SiteHeader(){ const [open,setOpen]=useState(false); const close=()=>setOpen(false); return <header className="site-header"><Link href="/" className="wordmark" onClick={close}>evergreen<span>.</span><small>BEDDING & HOME</small></Link><button className="mobile-menu" aria-label={open?"Close menu":"Open menu"} aria-expanded={open} onClick={()=>setOpen(!open)}>{open?<X/>:<Menu/>}</button><nav className={open?"main-nav nav-open":"main-nav"}><Link href="/shop" onClick={close}>Shop</Link><Link href="/#showroom" onClick={close}>The showroom</Link><Link href="/hotels" onClick={close}>For hotels</Link><Link href="/contact" onClick={close}>Contact</Link><a className="nav-whatsapp" href={whatsappUrl("Hello Evergreen, I would like to make an enquiry.")} target="_blank" rel="noreferrer" onClick={close}><MessageCircle size={15}/> WhatsApp us</a></nav></header>; }
