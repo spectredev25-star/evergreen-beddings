@@ -155,8 +155,8 @@ function Bed({ progress, finish }: { progress: MotionValue<number>; finish: stri
       </RoundedBox>
       {[-1.68, 1.68].flatMap((x) =>
         [-1.12, 1.2].map((z) => (
-          <mesh key={String(x) + String(z)} position={[x, -0.91, z]} castShadow>
-            <cylinderGeometry args={[0.075, 0.055, 0.38, 8]} />
+          <mesh key={String(x) + String(z)} position={[x, -0.56, z]} castShadow>
+            <cylinderGeometry args={[0.075, 0.055, 0.46, 8]} />
             <meshStandardMaterial color="#4a3424" roughness={0.48} />
           </mesh>
         )),
