@@ -1,0 +1,1 @@
+The initial showroom uses a procedural React Three Fiber bedroom scene, so no GLB model is required. A more detailed optimized white-bedding bedroom model can be added here later if needed.
