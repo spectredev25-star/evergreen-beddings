@@ -5,7 +5,7 @@ import { ContactShadows } from "@react-three/drei";
 import { motion, useScroll } from "motion/react";
 import { useMemo, useRef, useState, type RefObject } from "react";
 import * as THREE from "three";
-import type { MotionValue } from "motion";
+import type { MotionValue } from "motion/react";
 
 const FINISHES = [
   { name: "Pure white", color: "#f7f6f1" },
@@ -52,7 +52,6 @@ function Bed({ progress, finish }: { progress: MotionValue<number>; finish: stri
     sheetMaterial.current?.color.set(finish);
     duvetMaterial.current?.color.set(finish);
     pillowMaterial.current?.color.copy(pillowFinish);
-    pillowMaterial.current?.color.copy(color);
   });
 
   return (
@@ -145,7 +144,8 @@ export default function ImmersiveStory() {
   const [finishName, setFinishName] = useState(FINISHES[0].name);
 
   return (
-    <div className="immersive-story" ref={storyRef}>
+    <div className="immersive-story">
+      <div className="story-scroll-track" ref={storyRef}>
       <div className="story-viewport" aria-label="Interactive three-dimensional bedroom">
         <Canvas camera={{ position: [4.3, 2.7, 5.7], fov: 36 }} dpr={[1, 1.5]} shadows gl={{ antialias: true, alpha: false }}>
           <Bedroom progress={scrollYProgress} finish={finish} />
@@ -179,6 +179,7 @@ export default function ImmersiveStory() {
             </div>
           </section>
         ))}
+      </div>
       </div>
       <div className="story-endnote"><span>EVERGREEN</span><p>Comfort, considered.</p><a href="/shop">Explore the collection ↗</a></div>
     </div>
