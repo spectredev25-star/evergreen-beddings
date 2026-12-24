@@ -67,3 +67,10 @@
 @media(prefers-reduced-motion:reduce){
  .story-scroll-cue{display:none}
 }
+
+
+/* The scroll track owns exactly seven chapters; the closing panel sits outside it. */
+.immersive-story{min-height:0}
+.story-scroll-track{height:700vh;position:relative}
+.story-chapters{position:absolute;inset:0}
+@media(max-width:680px){.story-scroll-track{height:700svh}}
