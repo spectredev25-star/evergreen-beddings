@@ -1,9 +1,9 @@
 "use client";
 
 import { Canvas, useFrame } from "@react-three/fiber";
-import { ContactShadows, Environment } from "@react-three/drei";
-import { useScroll } from "motion/react";
-import { useRef, useState, type RefObject } from "react";
+import { ContactShadows } from "@react-three/drei";
+import { motion, useScroll } from "motion/react";
+import { useMemo, useRef, useState, type RefObject } from "react";
 import * as THREE from "three";
 import type { MotionValue } from "motion";
 
@@ -35,6 +35,7 @@ function Bed({ progress, finish }: { progress: MotionValue<number>; finish: stri
   const sheetMaterial = useRef<THREE.MeshStandardMaterial>(null);
   const duvetMaterial = useRef<THREE.MeshStandardMaterial>(null);
   const pillowMaterial = useRef<THREE.MeshStandardMaterial>(null);
+  const pillowFinish = useMemo(() => new THREE.Color(finish), [finish]);
 
   useFrame(() => {
     const p = progress.get();
@@ -56,9 +57,9 @@ function Bed({ progress, finish }: { progress: MotionValue<number>; finish: stri
       pillows.current.scale.setScalar(Math.max(0.001, pillowIn));
       pillows.current.position.y = 0.22 + (1 - pillowIn) * 1.5;
     }
-    const color = new THREE.Color(finish);
-    sheetMaterial.current?.color.copy(color);
-    duvetMaterial.current?.color.copy(color);
+    sheetMaterial.current?.color.set(finish);
+    duvetMaterial.current?.color.set(finish);
+    pillowMaterial.current?.color.copy(pillowFinish);
     pillowMaterial.current?.color.copy(color);
   });
 
@@ -86,8 +87,14 @@ function Bed({ progress, finish }: { progress: MotionValue<number>; finish: stri
         <meshStandardMaterial ref={duvetMaterial} color="#f7f6f1" roughness={0.98} />
       </mesh>
       <group ref={pillows} position={[0, 0.22, -0.72]}>
-        <Pillow position={[-0.82, 0, 0]} rotation={-0.06} material={new THREE.MeshStandardMaterial({ color: finish, roughness: 0.98 })} />
-        <Pillow position={[0.18, 0, 0]} rotation={0.06} material={new THREE.MeshStandardMaterial({ color: finish, roughness: 0.98 })} />
+        <mesh position={[-0.82, 0, 0]} rotation={[0, -0.06, 0]} castShadow receiveShadow>
+          <boxGeometry args={[0.9, 0.19, 0.62, 8, 3, 6]} />
+          <meshStandardMaterial ref={pillowMaterial} color={finish} roughness={0.98} />
+        </mesh>
+        <mesh position={[0.18, 0, 0]} rotation={[0, 0.06, 0]} castShadow receiveShadow>
+          <boxGeometry args={[0.9, 0.19, 0.62, 8, 3, 6]} />
+          <meshStandardMaterial color={finish} roughness={0.98} />
+        </mesh>
       </group>
       <mesh position={[0, -0.68, 0]} receiveShadow>
         <boxGeometry args={[3.72, 0.12, 2.6]} />
@@ -98,6 +105,16 @@ function Bed({ progress, finish }: { progress: MotionValue<number>; finish: stri
 }
 
 function Bedroom({ progress, finish }: { progress: MotionValue<number>; finish: string }) {
+  useFrame(({ camera }) => {
+    const p = progress.get();
+    const close = reveal(p, 0.68, 0.79);
+    const pullBack = reveal(p, 0.86, 0.98);
+    const closePosition = new THREE.Vector3(3.15, 2.05, 4.25);
+    const widePosition = new THREE.Vector3(4.3, 2.7, 5.7);
+    const position = widePosition.clone().lerp(closePosition, close).lerp(widePosition, pullBack);
+    camera.position.lerp(position, 0.075);
+    camera.lookAt(0, -0.1, 0);
+  });
   return (
     <>
       <color attach="background" args={["#e9e3d9"]} />
@@ -115,7 +132,6 @@ function Bedroom({ progress, finish }: { progress: MotionValue<number>; finish: 
       </mesh>
       <Bed progress={progress} finish={finish} />
       <ContactShadows position={[0, -1.02, 0]} opacity={0.35} scale={8} blur={2.8} far={3} />
-      <Environment preset="apartment" />
     </>
   );
 }
@@ -143,7 +159,7 @@ export default function ImmersiveStory() {
           <Bedroom progress={scrollYProgress} finish={finish} />
         </Canvas>
         <div className="story-brand">EVERGREEN <span>·</span> THE ART OF REST</div>
-        <div className="story-progress"><span /></div>
+        <div className="story-progress"><motion.span style={{ scaleX: scrollYProgress }} /></div>
         <div className="story-scroll-cue">SCROLL TO UNFOLD <span>↓</span></div>
       </div>
       <div className="story-chapters">
