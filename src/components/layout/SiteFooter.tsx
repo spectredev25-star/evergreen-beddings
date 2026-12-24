@@ -1,0 +1,4 @@
+import Link from "next/link";
+import { ArrowUpRight, Instagram, MessageCircle } from "lucide-react";
+import { whatsappUrl } from "@/lib/site";
+export function SiteFooter(){return <footer className="site-footer"><div className="footer-top"><div><Link href="/" className="wordmark footer-mark">evergreen<span>.</span><small>BEDDING & HOME</small></Link><p>Considered comfort for every room.</p></div><div className="footer-links"><div><b>EXPLORE</b><Link href="/shop">Shop all</Link><Link href="/hotels">Hotels & bulk</Link><Link href="/contact">Contact</Link></div><div><b>CONNECT</b><a href={whatsappUrl("Hello Evergreen, I would like to make an enquiry.")} target="_blank" rel="noreferrer"><MessageCircle size={14}/> WhatsApp</a><span>Nigeria</span></div></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} Evergreen. All rights reserved.</span><span>MADE FOR THE WAY YOU REST <ArrowUpRight size={13}/></span></div></footer>;}
