@@ -1,23 +1,17 @@
-"use client";
-
-import Image from "next/image";
 import Link from "next/link";
 import type { Product } from "@/types/product";
+import { ProductImage } from "@/components/products/ProductImage";
 import { formatPrice } from "@/lib/site";
 
 export function ProductCard({ product }: { product: Product }) {
   return (
     <article className="product-card">
       <Link href={`/shop/${product.id}`} className="product-image-wrap">
-        <Image
+        <ProductImage
           src={product.image}
           alt={product.name}
-          fill
           sizes="(max-width: 700px) 50vw, 30vw"
           className="product-image"
-          onError={(event) => {
-            event.currentTarget.style.display = "none";
-          }}
         />
         <div className="image-placeholder">
           <span>EVERGREEN</span>
