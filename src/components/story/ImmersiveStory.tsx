@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { ContactShadows } from "@react-three/drei";
 import { motion, useScroll } from "motion/react";
@@ -181,7 +182,7 @@ export default function ImmersiveStory() {
         ))}
       </div>
       </div>
-      <div className="story-endnote"><span>EVERGREEN</span><p>Comfort, considered.</p><a href="/shop">Explore the collection ↗</a></div>
+      <div className="story-endnote"><span>EVERGREEN</span><p>Comfort, considered.</p><Link href="/shop">Explore the collection ↗</Link></div>
     </div>
   );
 }
