@@ -82,3 +82,66 @@ body:has(.immersive-story) .site-footer{display:none}
 .story-brand{display:none}
 .story-progress{top:96px}
 @media(max-width:680px){.story-progress{top:82px}body:has(.immersive-story) .site-header{background:rgba(247,246,242,.38)}}
+
+
+/* Evergreen midnight-luxury immersive direction */
+body:has(.immersive-story){background:#171817;color:#f4eee4}
+body:has(.immersive-story) .site-header{display:none}
+body:has(.immersive-story) .site-footer{display:none}
+.immersive-story{background:#171817;min-height:0;color:#f4eee4}
+.story-scroll-track{height:800vh;position:relative}
+.story-viewport{background:#171817;min-height:560px}
+.story-viewport canvas{touch-action:pan-y}
+.story-brand{display:block;position:absolute;top:28px;left:5.5%;z-index:4;font:500 11px Arial,sans-serif;letter-spacing:3.2px;color:#eee6d9;text-shadow:0 2px 18px #0009}
+.story-brand span{color:#c6a477}
+.story-progress{top:55px;left:5.5%;right:5.5%;height:1px;background:#ffffff26}
+.story-progress span{background:#c6a477}
+.story-scroll-cue{color:#d5c8b5;text-shadow:0 2px 14px #000;bottom:28px}
+.story-chapters{z-index:2}
+.story-chapter{padding:8vh 8%;align-items:center}
+.story-copy,.story-chapter-center .story-copy{
+  width:min(390px,40vw);
+  padding:0;
+  background:transparent;
+  border:0;
+  box-shadow:none;
+  backdrop-filter:none;
+  color:#f4eee4;
+  text-shadow:0 2px 24px #0009;
+}
+.story-chapter-left .story-copy{margin-left:1%}
+.story-chapter-right .story-copy{margin-right:1%}
+.story-kicker{font-size:8px;letter-spacing:2.8px;color:#c4a77e}
+.story-copy h1{font:clamp(38px,4.2vw,60px)/1.04 Georgia,serif;font-weight:400;letter-spacing:-1.7px;color:#f6f0e7;margin:16px 0 0;text-wrap:balance}
+.story-copy>p{color:#d0c5b7}
+.story-chapter-center .story-copy{width:min(650px,88vw)}
+.finish-picker{margin-top:25px;text-shadow:none}
+.finish-picker>span{color:#d0b58e}
+.finish-options{gap:13px}
+.finish-swatch{color:#e6ddcf;text-shadow:0 1px 10px #000}
+.finish-swatch i{border-color:#29251f;box-shadow:0 0 0 1px #c8b89f}
+.finish-swatch.is-selected i{box-shadow:0 0 0 2px #d0b58e,0 0 0 4px #211e1a}
+.finish-swatch small{font-size:8px;color:#e5dbcc}
+.story-contact{color:#e2c59b;border-color:#b89464;text-shadow:none;margin-top:22px}
+.story-endnote{background:#111311;color:#f4eee4;border-top:1px solid #ffffff12}
+.story-endnote>span{color:#c9aa7f}
+.story-endnote a{border-color:#c6a477}
+@media(max-width:680px){
+  .story-scroll-track{height:800svh}
+  .story-brand{top:20px;left:5%;font-size:10px}
+  .story-progress{top:43px;left:5%;right:5%}
+  .story-chapter{height:100svh;min-height:520px;padding:0 7% 12vh;align-items:flex-end}
+  .story-chapter-left,.story-chapter-right,.story-chapter-center{justify-content:flex-start}
+  .story-copy,.story-chapter-center .story-copy{width:min(100%,400px);padding:0;background:transparent}
+  .story-chapter-right .story-copy{margin-left:auto;margin-right:0;text-align:right}
+  .story-chapter-right .story-copy>p{margin-left:auto}
+  .story-chapter-center .story-copy{text-align:left}
+  .story-copy h1{font-size:clamp(35px,9.5vw,48px);margin:12px 0 0}
+  .finish-options{gap:10px}
+  .finish-swatch i{width:27px;height:27px}
+  .story-endnote{min-height:55vh}
+}
+@media(prefers-reduced-motion:reduce){
+  .story-scroll-cue{display:none}
+  .story-progress{display:none}
+}
