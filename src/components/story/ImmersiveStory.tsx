@@ -20,14 +20,6 @@ function reveal(progress: number, start: number, end: number) {
   return t * t * (3 - 2 * t);
 }
 
-function Pillow({ position, rotation = 0, material }: { position: [number, number, number]; rotation?: number; material: THREE.Material }) {
-  return (
-    <mesh position={position} rotation={[0, rotation, 0]} castShadow receiveShadow material={material}>
-      <boxGeometry args={[0.9, 0.19, 0.62, 8, 3, 6]} />
-    </mesh>
-  );
-}
-
 function Bed({ progress, finish }: { progress: MotionValue<number>; finish: string }) {
   const sheet = useRef<THREE.Mesh>(null);
   const duvet = useRef<THREE.Mesh>(null);
