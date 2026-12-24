@@ -14,6 +14,11 @@ jobs:
           node-version: 20
       - name: Install dependencies
         run: npm install
+      - name: Dependency security audit
+        continue-on-error: true
+        run: |
+          npm audit --json > npm-audit-report.json || true
+          node -e 'const report = require("./npm-audit-report.json"); for (const [name, details] of Object.entries(report.vulnerabilities ?? {})) { console.log(name + ": " + details.severity + " (range " + details.range + ")"); for (const item of details.via ?? []) if (typeof item !== "string") console.log("  " + item.title + " " + (item.url ?? "")); console.log("  fixAvailable: " + JSON.stringify(details.fixAvailable)); }'
       - name: Type-check
         run: npm run typecheck
       - name: Lint
